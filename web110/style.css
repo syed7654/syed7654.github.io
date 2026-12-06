@@ -98,3 +98,25 @@ section {
     color: #333333;
 }
 
+
+
+pre {
+    background-color: #eeeeee;
+    padding: 12px;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+code {
+    font-family: Consolas, monospace;
+    color: #243b55;
+}
+
+li {
+    margin-bottom: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 15px;
+}
