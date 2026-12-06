@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 13 - Databases and SQL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>WEB110 - Assignment 13: Databases</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Single-Table SELECT Statements</h2>
+
+            <p>
+                The SELECT statement retrieves information from a database.
+                The following examples demonstrate different ways to retrieve
+                and organize customer information from the Customers table.
+            </p>
+
+            <ul>
+                <li>
+                    Select all customers:
+                    <pre><code>SELECT * FROM Customers;</code></pre>
+                </li>
+
+                <li>
+                    Select customer ID and customer name:
+                    <pre><code>SELECT CustomerID, CustomerName
+FROM Customers;</code></pre>
+                </li>
+
+                <li>
+                    Select customers from the United Kingdom:
+                    <pre><code>SELECT CustomerName, Address, City, PostalCode
+FROM Customers
+WHERE Country = 'UK';</code></pre>
+                </li>
+
+                <li>
+                    Select customer contact names and customer names,
+                    sorted alphabetically by contact name:
+                    <pre><code>SELECT ContactName, CustomerName
+FROM Customers
+ORDER BY ContactName;</code></pre>
+                </li>
+
+                <li>
+                    Count the total number of customers:
+                    <pre><code>SELECT COUNT(*)
+FROM Customers;</code></pre>
+                </li>
+
+                <li>
+                    Count the number of customers from each country:
+                    <pre><code>SELECT Country, COUNT(*) AS TotalCustomers
+FROM Customers
+GROUP BY Country;</code></pre>
+                </li>
+
+                <li>
+                    Count customers from each country and sort by
+                    descending customer count and ascending country:
+                    <pre><code>SELECT Country, COUNT(*) AS TotalCustomers
+FROM Customers
+GROUP BY Country
+ORDER BY TotalCustomers DESC, Country ASC;</code></pre>
+                </li>
+
+                <li>
+                    Display countries with more than 10 customers,
+                    sorted by descending count and ascending country:
+                    <pre><code>SELECT Country, COUNT(*) AS TotalCustomers
+FROM Customers
+GROUP BY Country
+HAVING COUNT(*) > 10
+ORDER BY TotalCustomers DESC, Country ASC;</code></pre>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>INSERT, UPDATE, and DELETE Statements</h2>
+
+            <p>
+                INSERT adds new records, UPDATE changes existing records,
+                and DELETE removes records from a database table.
+                These examples demonstrate how to manage database information.
+            </p>
+
+            <ul>
+                <li>
+                    Add a new shipper:
+                    <pre><code>INSERT INTO Shippers (ShipperID, ShipperName, Phone)
+VALUES (4, 'On Time Delivery', '(503) 555 0123');</code></pre>
+                </li>
+
+                <li>
+                    Increase the prices of all products by 1:
+                    <pre><code>UPDATE Products
+SET Price = Price + 1;</code></pre>
+                </li>
+
+                <li>
+                    Reduce the prices of all products by 1:
+                    <pre><code>UPDATE Products
+SET Price = Price - 1;</code></pre>
+                </li>
+
+                <li>
+                    Change the new shipper's name:
+                    <pre><code>UPDATE Shippers
+SET ShipperName = 'On-Time Delivery'
+WHERE ShipperID = 4;</code></pre>
+                </li>
+
+                <li>
+                    Delete the new shipper:
+                    <pre><code>DELETE FROM Shippers
+WHERE ShipperID = 4;</code></pre>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>What I Learned</h2>
+
+            <p>
+                Completing this lesson helped me understand how databases
+                organize information and how SQL is used to retrieve,
+                add, update, and delete records. I learned how SELECT
+                statements retrieve information and how WHERE, ORDER BY,
+                GROUP BY, and HAVING help filter and organize database
+                results. I also learned how INSERT, UPDATE, and DELETE
+                manage information stored in database tables. I can apply
+                these skills to my current and future projects by managing
+                information more efficiently, organizing records, and
+                creating websites and applications that use databases
+                to store and retrieve information.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WEB110 - Assignment 13</p>
+    </footer>
+
+</body>
+</html>
+
+
