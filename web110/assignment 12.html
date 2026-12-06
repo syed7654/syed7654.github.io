@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 12 - JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>WEB110 - Assignment 12</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- JavaScript displays your name -->
+        <section>
+            <h2 id="studentName"></h2>
+        </section>
+
+        <!-- JavaScript displays current date and time -->
+        <section>
+            <h2>Current Date and Time</h2>
+            <p id="currentDate"></p>
+        </section>
+
+        <!-- Extra Credit: Canvas displaying your name -->
+        <section>
+            <h2>Canvas Example 1: My Name</h2>
+
+            <canvas id="nameCanvas"
+                    width="400"
+                    height="120">
+                Your browser does not support canvas.
+            </canvas>
+        </section>
+
+        <!-- Extra Credit: Canvas drawing shapes -->
+        <section>
+            <h2>Canvas Example 2: Shapes</h2>
+
+            <canvas id="drawingCanvas"
+                    width="400"
+                    height="250">
+                Your browser does not support canvas.
+            </canvas>
+        </section>
+
+        <!-- Personal learning summary -->
+        <section>
+            <h2>What I Learned</h2>
+
+            <p>
+                Completing this lesson helped me understand how JavaScript
+                makes websites more interactive and dynamic. I learned how
+                to use document.getElementById() and innerHTML to display
+                information on a webpage, how to use the Date() function
+                to display the current date and time, and how to create
+                graphics using the HTML canvas element. I can apply these
+                skills to my current and future projects by creating
+                interactive websites, displaying real-time information,
+                and adding visual elements that improve the user experience.
+                These skills will help me build more engaging and
+                functional websites.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WEB110 - Assignment 12</p>
+    </footer>
+
+    <script>
+        // Display your name in the heading
+        document.getElementById("studentName").innerHTML =
+            "Hello, YOUR NAME!";
+
+        // Display current date and time
+        document.getElementById("currentDate").innerHTML =
+            new Date().toLocaleString();
+
+        // Canvas 1: Write your name
+        const nameCanvas =
+            document.getElementById("nameCanvas");
+
+        const nameContext =
+            nameCanvas.getContext("2d");
+
+        nameContext.font = "30px Arial";
+        nameContext.fillStyle = "blue";
+        nameContext.fillText("YOUR NAME", 30, 70);
+
+        // Canvas 2: Draw shapes
+        const drawingCanvas =
+            document.getElementById("drawingCanvas");
+
+        const drawingContext =
+            drawingCanvas.getContext("2d");
+
+        // Draw a blue rectangle
+        drawingContext.fillStyle = "blue";
+        drawingContext.fillRect(30, 30, 100, 80);
+
+        // Draw a red circle
+        drawingContext.beginPath();
+        drawingContext.arc(220, 70, 40, 0, 2 * Math.PI);
+        drawingContext.fillStyle = "red";
+        drawingContext.fill();
+
+        // Draw a green triangle
+        drawingContext.beginPath();
+        drawingContext.moveTo(160, 200);
+        drawingContext.lineTo(220, 120);
+        drawingContext.lineTo(280, 200);
+        drawingContext.closePath();
+        drawingContext.fillStyle = "green";
+        drawingContext.fill();
+    </script>
+
+</body>
+</html>
